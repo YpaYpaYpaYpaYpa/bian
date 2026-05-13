@@ -1,72 +1,143 @@
-# CycPeptMP
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+# Dr. Sarah Chen - Researcher Portfolio Website
 
+A modern, responsive static website showcasing the professional profile and research of a computational biologist.
 
+## Overview
 
-## About
-- Python implementation of **CycPeptMP**.
-- **CycPeptMP** is an accurate and efficient model for predicting the membrane permeability of cyclic peptides.
-- We designed features for cyclic peptides at the atom, monomer, and peptide levels to concurrently capture both the local sequence variations and global conformational changes in cyclic peptides. We also applied data augmentation techniques at three scales to enhance model training efficiency.
+This is a professional researcher portfolio website built with pure HTML, CSS, and JavaScript. It features a clean, modern design that highlights:
 
-![framework](https://github.com/akiyamalab/cycpeptmp/assets/44156441/cc57f68f-dc02-486d-beb6-d6e9f2bcb1ae)
+- **Professional Profile** - Introduction and background
+- **Research Areas** - Key research focus areas with descriptions
+- **Publications** - Recent academic publications and works
+- **Contact** - Easy way to get in touch
 
+## Features
 
+- ✨ Modern, responsive design
+- 🎨 Beautiful gradient backgrounds and smooth animations
+- 📱 Mobile-friendly layout
+- ⚡ Fast loading - pure static HTML/CSS/JS (no frameworks)
+- 🎯 Smooth scroll navigation
+- 📧 Functional contact form
+- ♿ Semantic HTML structure
 
-## Requirements
-- Python: 3.9.6
-- Numpy: 1.25.0
-- Pandas: 1.4.4
-- Pytorch: 2.0.0 (CUDA: 11.7)
-- RDKit: 2022.09.5
-- Mordred: 1.2.0
-- *MOE: 2019.01 (commercial software)*
+## Project Structure
 
+```
+.
+├── index.html           # Main HTML file
+├── css/
+│   └── style.css        # Styling
+├── js/
+│   └── script.js        # Interactivity
+└── README.md            # This file
+```
 
+## Getting Started
 
+### View Locally
 
-## Dataset
-- Original cyclic peptide structure (SMILES) and experimentally determined membrane permeability (_LogPexp_) used in this study (`data/CycPeptMPDB_Peptide_All.csv`) were all sourced from [**CycPeptMPDB**](http://cycpeptmpdb.com/).
-  - Li J., Yanagisawa K., Sugita M., Fujie T., Ohue M., and Akiyama Y. [CycPeptMPDB: A Comprehensive Database of Membrane Permeability of Cyclic Peptides](https://pubs.acs.org/doi/10.1021/acs.jcim.2c01573), _Journal of Chemical Information and Modeling_, **63**(7): 2240–2250, 2023.
-- Correspondence table of peptides and their constituent monomers is summarized in `data/monomer_table.csv`.
-- Data used in this experiment, with duplicates removed (all: 7,451->7,337, **PAMPA: 6,941->6,889**), is summarized in `desc/peptide_used.csv`.
-- Dataset split index is stored in `data/eval_index/`.
-  > `*_ID.npy` shows the CycPeptMPDB peptide ID, and `*_index.npy` shows the index in sorted `desc/peptide_used.csv`.
+Simply open `index.html` in your web browser to view the website.
 
+```bash
+# Using Python (Python 3)
+python -m http.server 8000
 
+# Using Python (Python 2)
+python -m SimpleHTTPServer 8000
 
+# Using Node.js (with http-server)
+npx http-server
+```
 
-## Input files
-- Complete input files for training can be downloaded from [Zenodo](https://zenodo.org/records/15166699).
+Then open `http://localhost:8000` in your browser.
 
+## Customization
 
+### Change Researcher Information
 
+Edit the following in `index.html`:
+- Name in hero section: `<h1>Dr. Sarah Chen</h1>`
+- Title and description
+- About section content
+- Research areas
+- Publications
+- Contact information
 
-## Code
-- `Testset.ipynb`
-  > Prediction for the test set (and other assay data) shown in the paper by CycPeptMP and other baselines.
-  > Please download the input files `model/input/Trans/60/` from [Google Drive](https://drive.google.com/drive/folders/1BkkR2skuedOmiu87N6LMWHQhvBRyGklc?usp=sharing).
+### Customize Colors
 
-- `Newdata.ipynb`
-  > Prediction for new data.
+Edit the CSS variables in `css/style.css`:
 
-- `Train.ipynb`
-  > Re-searching hyperparameters/training models.
-  > Please refer to the process of `Newdata.ipynb` for the generation of input files.
+```css
+:root {
+    --primary-color: #2563eb;      /* Main blue color */
+    --secondary-color: #1e40af;    /* Darker blue */
+    --text-color: #1f2937;         /* Text color */
+    --light-bg: #f9fafb;           /* Light background */
+}
+```
 
+### Modify Hero Background
 
+Change the gradient in `.hero` section of `css/style.css`:
 
+```css
+.hero {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+```
 
-## Pre-trained weights
-- Weights of CycPeptMP (60 times augmentation) for three validation runs (`Fusion-60_cv*.cpt`).
-- Weights of fusion model with no augmentation (`Fusion-1_cv*.cpt`) and 20 times augmentation (`Fusion-20_cv*.cpt`) for three validation runs in ablation studies.
+## Browser Support
 
+- Chrome (latest)
+- Firefox (latest)
+- Safari (latest)
+- Edge (latest)
 
+## Deployment
 
+### GitHub Pages
 
-## Reference
-- Li J., Yanagisawa K., and Akiyama Y. [CycPeptMP: Enhancing Membrane Permeability Prediction of Cyclic Peptides with Multi-Level Molecular Features and Data Augmentation](https://doi.org/10.1093/bib/bbae417), _Briefings in Bioinformatics_, 2024, 25(5), bbae417.
+1. Push this repository to GitHub
+2. Go to Settings → Pages
+3. Select "Deploy from a branch"
+4. Choose main branch and root folder
+5. Your site will be live at `https://yourusername.github.io/bian`
 
+### Other Hosting Options
 
+- Netlify (drag & drop deployment)
+- Vercel (git integration)
+- Any static hosting service
 
-## Contact
-- Jianan Li: li@bi.c.titech.ac.jp
+## Features Included
+
+### Navigation
+- Sticky navigation bar
+- Smooth scroll to sections
+- Active state indication
+
+### Sections
+1. **Hero Section** - Eye-catching introduction
+2. **About** - Professional background and stats
+3. **Research** - Research areas with icons
+4. **Publications** - Recent academic works
+5. **Contact** - Contact form and information
+
+### Interactivity
+- Smooth scroll navigation
+- Form validation and submission
+- Scroll animations
+- Hover effects on cards
+
+## License
+
+This project is licensed under the MIT License - see the LICENSE file for details.
+
+## Author
+
+Created as a portfolio template for researchers and academics.
+
+---
+
+**Want to customize this for yourself?** Fork this repository and update the content to match your profile!
